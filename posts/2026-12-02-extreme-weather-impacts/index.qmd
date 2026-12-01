@@ -1,0 +1,49 @@
+---
+title: "Impact of Winter Storms on Electric Power in Texas"
+description: "EDS 223 Final Project: Exploring the impact of the 2021 winter storms on electric power availability in Houston,Texas"
+author:
+  - name: Rachel Miller
+    url: https://github.com/RachelMGitH
+    orcid: 0000-0002-5300-3075
+    affiliation: Master of Environmental Data Science Program @ The Bren School (UCSB)
+    affiliation-url: https://ucsb-meds.github.io/
+date: 12-02-2026
+categories: [Quarto, R, MEDS]
+citation:
+  url: https://RachelMGitH.github.io/posts/2026-12-02-extreme-weather-impacts/
+image: images/preview-image.png
+draft: true
+code-fold: true
+---
+
+# Research Question
+On February 10-11, 13-17, and 15-20 2021, three successive severe winter storms hit Texas, resulting in (list other impacts) and a major power crisis. Homes across the state experienced extended outages of both water and electricity. The aim of this analysis was to use remotely-sensed data on nighttime light intensity and OpenStreetMap data on buildings and roads to identify some of these impacts by: 
+1. estimating the number of homes in the Houston metropolitan area that lost power
+2. visualize the distribution of power outages for homes in the Houston metropolitan area 
+ 
+(Add sentence about utility of this analysis)(Add another reference)
+
+# Data Sources
+Some data wrangling was performed on the data before this project. The prepared data was sourced from a Google Drive [link](https://drive.google.com/file/d/1bTk62xwOzBqWmmT791SbYbHxnCdjmBtw/view), but originates from:
+
+1. NASA’s Level-1 and Atmospheric Archive & Distribution System Distributed Active Archive Center (LAADS DAAC) [link](https://ladsweb.modaps.eosdis.nasa.gov/)
+2. OpenStreetMap data on buildings and roads distributed through Geofabrik [link](https://download.geofabrik.de/)
+
+## Light Intensity Data
+The remotely sensed data on nighttime light intensity in Houston was acquired from the Visible Infrared Imaging Radiometer Suite (VIIRS) onboard the Suomi satellite. The [VIIRS](https://ladsweb.modaps.eosdis.nasa.gov/missions-and-measurements/viirs/)captures images of Earth day and night and can detect city lights and other nighttime activity from space. Data from VIIRS is distributed through NASA’s Level-1 and Atmospheric Archive & Distribution System Distributed Active Archive Center (LAADS DAAC). VIIRS data from 2021-02-07 (before the storm) and 2021-02-16 (after the storm) are compared for this analysis. The raster files used in this analysis were already sourced from LAADS DAAC and pre-prepped for analysis. 
+
+
+![caption](images/VIIRS.png)
+Image Source: By NASA Earth Observatory images by Joshua Stevens, using Suomi NPP VIIRS data from Miguel Román, NASA's Goddard Space Flight Center - NASA https://www.nasa.gov/feature/goddard/2017/new-night-lights-maps-open-up-possible-real-time-applications (image link), Public Domain, https://commons.wikimedia.org/wiki/Special:Redirect/page/58037672
+
+
+## Roads Data
+OpenStreetMap data on road locations in Houston was sourced from Geofabrik.
+## Houses Data
+
+
+# Analysis
+
+## Plan
+
+## Results

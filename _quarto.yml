@@ -9,13 +9,14 @@ website:
       - href: index.qmd
         text: Home
       - about.qmd
+      - posts.qmd
       - href: resources.qmd
         text: Resources
 
 format:
   html:
-    theme: sketchy
-    css: styles.css
+    theme: styles.scss
+    mainfont: Google+Sans+Code
     toc: true
     page-layout: full
 

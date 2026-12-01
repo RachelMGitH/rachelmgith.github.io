@@ -19,5 +19,61 @@
     "title": "My Blog",
     "section": "",
     "text": "Impact of Winter Storms on Electric Power in Texas\n\n\n\nQuarto\n\nR\n\nMEDS\n\n\n\nEDS 223 Final Project: Exploring the impact of the 2021 winter storms on electric power availability in Houston,Texas\n\n\n\nRachel Miller\n\n\nDec 2, 2026\n\n\n\n\n\n\nNo matching items"
+  },
+  {
+    "objectID": "posts/2026-12-02-extreme-weather-impacts/index.html",
+    "href": "posts/2026-12-02-extreme-weather-impacts/index.html",
+    "title": "Impact of Winter Storms on Electric Power in Texas",
+    "section": "",
+    "text": "On February 10-11, 13-17, and 15-20 2021, three successive severe winter storms hit Texas, resulting in (list other impacts) and a major power crisis. Homes across the state experienced extended outages of both water and electricity. The aim of this analysis was to use remotely-sensed data on nighttime light intensity and OpenStreetMap data on buildings and roads to identify some of these impacts by: 1. estimating the number of homes in the Houston metropolitan area that lost power 2. visualize the distribution of power outages for homes in the Houston metropolitan area\n(Add sentence about utility of this analysis)(Add another reference)"
+  },
+  {
+    "objectID": "posts/2026-12-02-extreme-weather-impacts/index.html#light-intensity-data",
+    "href": "posts/2026-12-02-extreme-weather-impacts/index.html#light-intensity-data",
+    "title": "Impact of Winter Storms on Electric Power in Texas",
+    "section": "Light Intensity Data",
+    "text": "Light Intensity Data\nThe remotely sensed data on nighttime light intensity in Houston was acquired from the Visible Infrared Imaging Radiometer Suite (VIIRS) onboard the Suomi satellite. The VIIRScaptures images of Earth day and night and can detect city lights and other nighttime activity from space. Data from VIIRS is distributed through NASA’s Level-1 and Atmospheric Archive & Distribution System Distributed Active Archive Center (LAADS DAAC). VIIRS data from 2021-02-07 (before the storm) and 2021-02-16 (after the storm) are compared for this analysis. The raster files used in this analysis were already sourced from LAADS DAAC and pre-prepped for analysis.\n Image Source: By NASA Earth Observatory images by Joshua Stevens, using Suomi NPP VIIRS data from Miguel Román, NASA’s Goddard Space Flight Center - NASA https://www.nasa.gov/feature/goddard/2017/new-night-lights-maps-open-up-possible-real-time-applications (image link), Public Domain, https://commons.wikimedia.org/wiki/Special:Redirect/page/58037672"
+  },
+  {
+    "objectID": "posts/2026-12-02-extreme-weather-impacts/index.html#roads-data",
+    "href": "posts/2026-12-02-extreme-weather-impacts/index.html#roads-data",
+    "title": "Impact of Winter Storms on Electric Power in Texas",
+    "section": "Roads Data",
+    "text": "Roads Data\nOpenStreetMap data on road locations in Houston was sourced from Geofabrik. Highways were filtered out from the data (explain why)"
+  },
+  {
+    "objectID": "posts/2026-12-02-extreme-weather-impacts/index.html#houses-data",
+    "href": "posts/2026-12-02-extreme-weather-impacts/index.html#houses-data",
+    "title": "Impact of Winter Storms on Electric Power in Texas",
+    "section": "Houses Data",
+    "text": "Houses Data\nOpenStreetMap data on home locations in Houston was sourced from Geofabrik."
+  },
+  {
+    "objectID": "posts/2026-12-02-extreme-weather-impacts/index.html#plan",
+    "href": "posts/2026-12-02-extreme-weather-impacts/index.html#plan",
+    "title": "Impact of Winter Storms on Electric Power in Texas",
+    "section": "Plan",
+    "text": "Plan"
+  },
+  {
+    "objectID": "posts/2026-12-02-extreme-weather-impacts/index.html#results",
+    "href": "posts/2026-12-02-extreme-weather-impacts/index.html#results",
+    "title": "Impact of Winter Storms on Electric Power in Texas",
+    "section": "Results",
+    "text": "Results"
+  },
+  {
+    "objectID": "posts/2026-12-02-extreme-weather-impacts/index.html#github",
+    "href": "posts/2026-12-02-extreme-weather-impacts/index.html#github",
+    "title": "Impact of Winter Storms on Electric Power in Texas",
+    "section": "GitHub",
+    "text": "GitHub"
+  },
+  {
+    "objectID": "posts/2026-12-02-extreme-weather-impacts/index.html#references",
+    "href": "posts/2026-12-02-extreme-weather-impacts/index.html#references",
+    "title": "Impact of Winter Storms on Electric Power in Texas",
+    "section": "References",
+    "text": "References"
   }
 ]

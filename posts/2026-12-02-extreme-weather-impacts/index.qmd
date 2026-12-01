@@ -4,7 +4,7 @@ description: "EDS 223 Final Project: Exploring the impact of the 2021 winter sto
 author:
   - name: Rachel Miller
     url: https://github.com/RachelMGitH
-    orcid: 0000-0002-5300-3075
+    #orcid: 0000-0002-5300-3075
     affiliation: Master of Environmental Data Science Program @ The Bren School (UCSB)
     affiliation-url: https://ucsb-meds.github.io/
 date: 12-02-2026
@@ -38,12 +38,19 @@ Image Source: By NASA Earth Observatory images by Joshua Stevens, using Suomi NP
 
 
 ## Roads Data
-OpenStreetMap data on road locations in Houston was sourced from Geofabrik.
-## Houses Data
+OpenStreetMap data on road locations in Houston was sourced from Geofabrik. Highways were filtered out from the data (explain why)
 
+## Houses Data
+OpenStreetMap data on home locations in Houston was sourced from Geofabrik.
 
 # Analysis
 
 ## Plan
 
 ## Results
+
+# Conclusion
+
+## GitHub
+
+## References

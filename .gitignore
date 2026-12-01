@@ -1,2 +1,5 @@
 /.quarto/
 **/*.quarto_ipynb
+
+# Ignore data files
+posts/2026-12-02-extreme-weather-impacts/data/

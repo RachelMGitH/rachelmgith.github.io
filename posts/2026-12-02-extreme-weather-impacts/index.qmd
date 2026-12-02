@@ -11,16 +11,17 @@ categories: [Quarto, R, MEDS]
 citation:
   url: https://RachelMGitH.github.io/posts/2026-12-02-extreme-weather-impacts/
 image: images/preview-image.png
-draft: true
+draft: false
 code-fold: true
 ---
 
 # Research Question
-On February 10-11, 13-17, and 15-20 2021, three successive severe winter storms hit Texas, resulting in (list other impacts) and a major power crisis. Homes across the state experienced extended outages of both water and electricity. The aim of this analysis was to use remotely-sensed data on nighttime light intensity to assess some of these impacts by: 
+In February 2021, three successive severe winter storms hit Texas, resulting in a major power crisis. In efforts to prevent grid collapse, the Electric Reliability Council of Texas (ERCOT) implemented rolling blackouts. Homes across the state experienced extended outages of electricity lasting for several days (Campbell, 2021). The aim of this analysis is to use remotely-sensed data on nighttime light intensity to assess the extent of power outages in Houston, Texas by: 
+
 1. estimating the number of homes in the Houston metropolitan area that lost power
+
 2. visualize the distribution of power outages for homes in the Houston metropolitan area 
  
-(Add sentence about utility of this analysis)(Add another reference)
 
 # Data Sources
 ## Light Intensity Data
@@ -283,7 +284,7 @@ tm_basemap("OpenStreetMap") + # Add basemap
  
 
 # Conclusion
-It should be acknowledged that this analysis has limitations. Due to cloud cover rendering some data unreliable, only two dates from before and after the storms are being compared. Following the storm, the Electric Reliability Council of Texas (ERCOT) rotated power outages in an attempt to conserve energy (Campbell, 2021). As a result, using just these two dates as a proxy introduces some inaccuracy, and may not have captured every home that experienced an outage. Another limitation is that the 200 nw cm^-2 sr^-1 threshold may not actually encompass all homes that experienced power outages. 
+It should be acknowledged that this analysis has limitations. Due to cloud cover rendering some data unreliable, only two dates from before and after the storms are being compared. Following the storm, ERCOT rotated power outages in an attempt to conserve energy and prevent grid collapse (Campbell, 2021). As a result, using just these two dates as a proxy introduces some inaccuracy, and may not have captured every home that experienced an outage. Another limitation is that the 200 nw cm^-2 sr^-1 threshold may not actually encompass all homes that experienced power outages. 
 
 Still, this analysis provides a useful snapshot of the power crisis resulting from this extreme weather event. It is evident that the 2021 winter storms significantly affected access to electric power across Houston, and impacts were widely felt. 
  

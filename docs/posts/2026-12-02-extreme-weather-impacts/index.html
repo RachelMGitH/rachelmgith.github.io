@@ -29,6 +29,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
@@ -181,13 +216,17 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#data-sources" id="toc-data-sources" class="nav-link" data-scroll-target="#data-sources">Data Sources</a>
   <ul class="collapse">
   <li><a href="#light-intensity-data" id="toc-light-intensity-data" class="nav-link" data-scroll-target="#light-intensity-data">Light Intensity Data</a></li>
-  <li><a href="#roads-data" id="toc-roads-data" class="nav-link" data-scroll-target="#roads-data">Roads Data</a></li>
-  <li><a href="#houses-data" id="toc-houses-data" class="nav-link" data-scroll-target="#houses-data">Houses Data</a></li>
+  <li><a href="#homes-and-highways-data" id="toc-homes-and-highways-data" class="nav-link" data-scroll-target="#homes-and-highways-data">Homes and Highways Data</a></li>
   </ul></li>
   <li><a href="#analysis" id="toc-analysis" class="nav-link" data-scroll-target="#analysis">Analysis</a>
   <ul class="collapse">
   <li><a href="#plan" id="toc-plan" class="nav-link" data-scroll-target="#plan">Plan</a></li>
-  <li><a href="#results" id="toc-results" class="nav-link" data-scroll-target="#results">Results</a></li>
+  <li><a href="#results" id="toc-results" class="nav-link" data-scroll-target="#results">Results</a>
+  <ul class="collapse">
+  <li><a href="#comparing-night-lights-before-and-after-the-storm" id="toc-comparing-night-lights-before-and-after-the-storm" class="nav-link" data-scroll-target="#comparing-night-lights-before-and-after-the-storm">Comparing Night Lights Before and After the Storm</a></li>
+  <li><a href="#estimating-how-many-houston-homes-experienced-blackouts" id="toc-estimating-how-many-houston-homes-experienced-blackouts" class="nav-link" data-scroll-target="#estimating-how-many-houston-homes-experienced-blackouts">Estimating How Many Houston Homes Experienced Blackouts</a></li>
+  <li><a href="#mapping-distribution-of-homes-affected-by-blackouts" id="toc-mapping-distribution-of-homes-affected-by-blackouts" class="nav-link" data-scroll-target="#mapping-distribution-of-homes-affected-by-blackouts">Mapping Distribution of Homes Affected by Blackouts</a></li>
+  </ul></li>
   </ul></li>
   <li><a href="#conclusion" id="toc-conclusion" class="nav-link" data-scroll-target="#conclusion">Conclusion</a>
   <ul class="collapse">
@@ -206,37 +245,189 @@ ul.task-list li input[type="checkbox"] {
 
 <section id="research-question" class="level1">
 <h1>Research Question</h1>
-<p>On February 10-11, 13-17, and 15-20 2021, three successive severe winter storms hit Texas, resulting in (list other impacts) and a major power crisis. Homes across the state experienced extended outages of both water and electricity. The aim of this analysis was to use remotely-sensed data on nighttime light intensity and OpenStreetMap data on buildings and roads to identify some of these impacts by: 1. estimating the number of homes in the Houston metropolitan area that lost power 2. visualize the distribution of power outages for homes in the Houston metropolitan area</p>
+<p>On February 10-11, 13-17, and 15-20 2021, three successive severe winter storms hit Texas, resulting in (list other impacts) and a major power crisis. Homes across the state experienced extended outages of both water and electricity. The aim of this analysis was to use remotely-sensed data on nighttime light intensity to assess some of these impacts by: 1. estimating the number of homes in the Houston metropolitan area that lost power 2. visualize the distribution of power outages for homes in the Houston metropolitan area</p>
 <p>(Add sentence about utility of this analysis)(Add another reference)</p>
 </section>
 <section id="data-sources" class="level1">
 <h1>Data Sources</h1>
-<p>Some data wrangling was performed on the data before this project. The prepared data was sourced from a Google Drive <a href="https://drive.google.com/file/d/1bTk62xwOzBqWmmT791SbYbHxnCdjmBtw/view">link</a>, but originates from:</p>
-<ol type="1">
-<li>NASA’s Level-1 and Atmospheric Archive &amp; Distribution System Distributed Active Archive Center (LAADS DAAC) <a href="https://ladsweb.modaps.eosdis.nasa.gov/">link</a></li>
-<li>OpenStreetMap data on buildings and roads distributed through Geofabrik <a href="https://download.geofabrik.de/">link</a></li>
-</ol>
 <section id="light-intensity-data" class="level2">
 <h2 class="anchored" data-anchor-id="light-intensity-data">Light Intensity Data</h2>
-<p>The remotely sensed data on nighttime light intensity in Houston was acquired from the Visible Infrared Imaging Radiometer Suite (VIIRS) onboard the Suomi satellite. The <a href="https://ladsweb.modaps.eosdis.nasa.gov/missions-and-measurements/viirs/">VIIRS</a>captures images of Earth day and night and can detect city lights and other nighttime activity from space. Data from VIIRS is distributed through NASA’s Level-1 and Atmospheric Archive &amp; Distribution System Distributed Active Archive Center (LAADS DAAC). VIIRS data from 2021-02-07 (before the storm) and 2021-02-16 (after the storm) are compared for this analysis. The raster files used in this analysis were already sourced from LAADS DAAC and pre-prepped for analysis.</p>
-<p><img src="images/VIIRS.png" class="img-fluid" alt="caption"> Image Source: By NASA Earth Observatory images by Joshua Stevens, using Suomi NPP VIIRS data from Miguel Román, NASA’s Goddard Space Flight Center - NASA https://www.nasa.gov/feature/goddard/2017/new-night-lights-maps-open-up-possible-real-time-applications (image link), Public Domain, https://commons.wikimedia.org/wiki/Special:Redirect/page/58037672</p>
+<p>The remotely sensed data on nighttime light intensity in Houston was acquired from the Visible Infrared Imaging Radiometer Suite (VIIRS) onboard the Suomi satellite. The <a href="https://ladsweb.modaps.eosdis.nasa.gov/missions-and-measurements/viirs/">VIIRS</a>captures images of Earth day and night and can detect city lights and other nighttime activity from space. Data from VIIRS is distributed through NASA’s Level-1 and Atmospheric Archive &amp; Distribution System Distributed Active Archive Center (<a href="https://ladsweb.modaps.eosdis.nasa.gov/">LAADS DAAC</a>). Nighttime VIIRS data from 2021-02-07 (before the storm) and 2021-02-16 (after the storm) are compared for this analysis. The raster files used in this analysis were pre-prepped for analysis.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/VIIRS.png" class="img-fluid figure-img"></p>
+<figcaption>Image Source: By NASA Earth Observatory images by Joshua Stevens, using Suomi NPP VIIRS data from Miguel Román, NASA’s Goddard Space Flight Center - NASA https://www.nasa.gov/feature/goddard/2017/new-night-lights-maps-open-up-possible-real-time-applications (image link), Public Domain, https://commons.wikimedia.org/wiki/Special:Redirect/page/58037672</figcaption>
+</figure>
+</div>
 </section>
-<section id="roads-data" class="level2">
-<h2 class="anchored" data-anchor-id="roads-data">Roads Data</h2>
-<p>OpenStreetMap data on road locations in Houston was sourced from Geofabrik. Highways were filtered out from the data (explain why)</p>
-</section>
-<section id="houses-data" class="level2">
-<h2 class="anchored" data-anchor-id="houses-data">Houses Data</h2>
-<p>OpenStreetMap data on home locations in Houston was sourced from Geofabrik.</p>
+<section id="homes-and-highways-data" class="level2">
+<h2 class="anchored" data-anchor-id="homes-and-highways-data">Homes and Highways Data</h2>
+<p>OpenStreetMap data on the locations of homes and highways in Houston was sourced from <a href="https://download.geofabrik.de/">Geofabrik</a>. Highway locations were factored into the analysis because traffic on highways account for a large portion of the night lights observable from space. Including these locations could lead to the false interpretation of reduced traffic as blackouts.</p>
 </section>
 </section>
 <section id="analysis" class="level1">
 <h1>Analysis</h1>
 <section id="plan" class="level2">
 <h2 class="anchored" data-anchor-id="plan">Plan</h2>
+<p>To identify homes with power loss, I first created a raster mask that uses the difference between light intensity pre- and post-storm to classify areas as either experiencing or not experiencing a blackout. For the purpose of the analysis, locations experiencing a blackout were specifically defined as those that experienced a drop in light intensity of more than 200 nW cm-2sr-1. I also used the OpenStreetMap roads data to exclude any locations within 200m of a highway from the analysis to avoid changes in nighttime light intensities that are unrelated to the storms. I used the resulting raster data to visualize the difference in light intensity pre- and post-storm.</p>
+<p>Using these results and the OpenStreetMap dataset on homes, I pinpointed homes that lie within with the locations identified as blackout areas. I then used this result to produce an estimate of the number of homes experiencing blackouts, and to visualize the distribution of homes that either did or did not experience a blackout.</p>
 </section>
 <section id="results" class="level2">
 <h2 class="anchored" data-anchor-id="results">Results</h2>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Create bounding box for Houston area</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>houston_bbox <span class="ot">&lt;-</span> <span class="fu">st_bbox</span>(</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">c</span>(<span class="at">xmin =</span> <span class="sc">-</span><span class="fl">96.5</span>, <span class="at">ymin =</span> <span class="dv">29</span>, <span class="at">xmax =</span> <span class="sc">-</span><span class="fl">94.5</span>, <span class="at">ymax =</span> <span class="fl">30.5</span>),</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">crs =</span> <span class="fu">st_crs</span>(lights_07)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Crop pre and post raster data to Houston</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>lights_07_houston <span class="ot">&lt;-</span> <span class="fu">st_crop</span>(lights_07, houston_bbox)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>lights_16_houston <span class="ot">&lt;-</span> <span class="fu">st_crop</span>(lights_16, houston_bbox)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<section id="comparing-night-lights-before-and-after-the-storm" class="level3">
+<h3 class="anchored" data-anchor-id="comparing-night-lights-before-and-after-the-storm">Comparing Night Lights Before and After the Storm</h3>
+<p>First I mapped the satellite raster data of nighttime light intensity from before the storm and after the storm to visualize the differences.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Map the combined raster to show lights pre and post storm</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">tm_shape</span>(combined_houston)<span class="sc">+</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tm_raster</span>(</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">col.legend =</span> <span class="fu">tm_legend</span>(</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>      <span class="at">title =</span> <span class="st">"Light Intensity (nW cm^2 sr^1)"</span>,</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>      <span class="at">orientation =</span> <span class="st">"landscape"</span>,</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>      <span class="at">title.size =</span> <span class="fl">0.8</span>,</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>      <span class="at">text.size =</span> <span class="fl">0.8</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>    ),</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">col.scale =</span> <span class="fu">tm_scale</span>(<span class="at">values =</span> <span class="st">"inferno"</span>)</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>    <span class="fu">tm_facets</span>(<span class="at">ncol =</span> <span class="dv">2</span>, <span class="at">free.scales =</span> <span class="cn">FALSE</span>) <span class="sc">+</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>    <span class="fu">tm_graticules</span>(</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>      <span class="at">col =</span> <span class="st">"white"</span>,</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>      <span class="at">lwd =</span> <span class="fl">0.3</span>,</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>      <span class="at">alpha =</span> <span class="fl">0.2</span>,</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>      <span class="at">labels.size =</span> <span class="fl">0.5</span>,</span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>      <span class="at">labels.pos =</span> <span class="fu">c</span>(<span class="st">"left"</span>,<span class="st">"bottom"</span>),</span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>      <span class="at">n.x =</span> <span class="dv">4</span>,</span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>      <span class="at">n.y =</span> <span class="dv">4</span></span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>    ) <span class="sc">+</span></span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>      <span class="fu">tm_layout</span>(</span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>        <span class="at">scale =</span> <span class="fl">0.8</span>,</span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>        <span class="at">legend.position =</span> <span class="fu">tm_pos_out</span>(<span class="st">"center"</span>, <span class="st">"bottom"</span>),</span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>        <span class="at">legend.frame =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a>        <span class="at">panels.labels =</span> <span class="fu">c</span>(</span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>          <span class="st">"February 7, 2021 (Pre-Storm)"</span>,</span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a>          <span class="st">"February 16, 2021 (Post-Storm)"</span></span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a>        ),</span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a>        <span class="at">panel.label.size =</span> <span class="fl">1.0</span></span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a>      ) <span class="sc">+</span></span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a>      <span class="fu">tm_title</span>(<span class="st">"Nighttime Light Intensity in Houston Pre and Post 2021 Winter Storm"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/unnamed-chunk-7-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>From these images, several areas in Houston had visibly lower light intensities after the storm, suggesting loss of electric power.</p>
+</section>
+<section id="estimating-how-many-houston-homes-experienced-blackouts" class="level3">
+<h3 class="anchored" data-anchor-id="estimating-how-many-houston-homes-experienced-blackouts">Estimating How Many Houston Homes Experienced Blackouts</h3>
+<p>To investigate more closely which of these locations were homes, I created a raster mask. This mask reclassifies locations as either blackout or non-blackout to distinguish between them.For this analysis, any location that experienced a drop of more than 200 nW cm<sup>-2sr</sup>-1 was defined as experiencing a blackout. Then, using this mask and the homes dataset, I identified homes that overlap with the blackout locations.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Calculate difference in light intensity between Feb 16 and Feb 7</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>light_dif <span class="ot">&lt;-</span> <span class="fu">rast</span>(lights_07) <span class="sc">-</span> <span class="fu">rast</span>(lights_16)</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Create reclassification matrix using 200 threshold</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>rcl_lights <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">c</span>(<span class="sc">-</span><span class="cn">Inf</span>, <span class="dv">200</span>, <span class="cn">NA</span>,</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>                        <span class="dv">200</span>, <span class="cn">Inf</span>, <span class="dv">1</span>),</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>                        <span class="at">ncol=</span> <span class="dv">3</span>, <span class="at">byrow =</span>  <span class="cn">TRUE</span>)</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Reclassify lights matrix</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>reclass_lights <span class="ot">&lt;-</span> <span class="fu">classify</span>(light_dif, <span class="at">rcl =</span> rcl_lights)</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="co"># Vectorize reclassified raster</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>lights_vector <span class="ot">&lt;-</span> <span class="fu">st_as_stars</span>(reclass_lights) <span class="sc">|&gt;</span> </span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">st_as_sf</span>() <span class="sc">|&gt;</span> </span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">st_make_valid</span>()</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a><span class="co"># Crop to Houston</span></span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>houston_lights <span class="ot">&lt;-</span> <span class="fu">st_crop</span>(lights_vector, houston_bbox)</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a><span class="co"># Reproject to Texas Centric Albers Equal Area CRS</span></span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>houston_lights <span class="ot">&lt;-</span> <span class="fu">st_transform</span>(houston_lights, <span class="at">crs =</span> <span class="dv">3083</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Filter to homes in blackout areas</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>homes_blackout <span class="ot">&lt;-</span> buildings <span class="sc">|&gt;</span> </span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">st_filter</span>(non_hw_lights)</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Determine number of homes affected by blackout</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>n_homes_blackout <span class="ot">&lt;-</span> <span class="fu">nrow</span>(homes_blackout)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<p>From this analysis, it was determined that 157,410 houses were affected by the blackout following the 2021 winter storms in Houston.</p>
+</section>
+<section id="mapping-distribution-of-homes-affected-by-blackouts" class="level3">
+<h3 class="anchored" data-anchor-id="mapping-distribution-of-homes-affected-by-blackouts">Mapping Distribution of Homes Affected by Blackouts</h3>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Create points for homes</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>homes_all <span class="ot">&lt;-</span> <span class="fu">st_centroid</span>(buildings)</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>unaffected_homes <span class="ot">&lt;-</span> homes_all[<span class="sc">!</span>homes_all<span class="sc">$</span>osm_id <span class="sc">%in%</span> blackout_homes<span class="sc">$</span>osm_id, ]</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>affected_homes <span class="ot">&lt;-</span> <span class="fu">st_centroid</span>(blackout_homes)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Map affected and unaffected homes</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">tm_basemap</span>(<span class="st">"OpenStreetMap"</span>) <span class="sc">+</span> <span class="co"># Add basemap</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tm_shape</span>(roads) <span class="sc">+</span>           <span class="co"># Map roads</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tm_lines</span>(<span class="at">col =</span> <span class="st">"darkgoldenrod1"</span>, <span class="at">lwd=</span> <span class="fl">0.8</span>) <span class="sc">+</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tm_shape</span>(unaffected_homes) <span class="sc">+</span>  <span class="co"># Map unaffected homes</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tm_dots</span>(<span class="at">fill =</span> <span class="st">"green"</span>, <span class="at">size =</span> <span class="fl">0.01</span>, <span class="at">fill_alpha =</span> <span class="fl">0.3</span>) <span class="sc">+</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tm_shape</span>(affected_homes) <span class="sc">+</span>  <span class="co"># Map affected homes</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tm_dots</span>(<span class="at">fill =</span> <span class="st">"red"</span>, <span class="at">size =</span> <span class="fl">0.01</span>, <span class="at">fill_alpha =</span> <span class="fl">0.5</span>) <span class="sc">+</span></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tm_add_legend</span>(</span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">type =</span> <span class="st">"symbols"</span>,</span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"Blackout"</span>, <span class="st">"No Blackout"</span>),</span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">fill =</span> <span class="fu">c</span>(<span class="st">"red"</span>, <span class="st">"green"</span>),</span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">shape =</span> <span class="dv">21</span>,</span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">size =</span> <span class="fl">0.6</span>,</span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Homes"</span></span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tm_title</span>(<span class="st">"Homes in Houston that Experienced Blackout after Feb 2021 Winter Storms"</span>) <span class="sc">+</span></span>
+<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tm_legend</span>(</span>
+<span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a>      <span class="at">type =</span> <span class="st">"lines"</span>,</span>
+<span id="cb6-20"><a href="#cb6-20" aria-hidden="true" tabindex="-1"></a>      <span class="at">labels =</span> <span class="st">"Highways"</span>,</span>
+<span id="cb6-21"><a href="#cb6-21" aria-hidden="true" tabindex="-1"></a>      <span class="at">col =</span> <span class="st">"darkgoldenrod1"</span>,</span>
+<span id="cb6-22"><a href="#cb6-22" aria-hidden="true" tabindex="-1"></a>      <span class="at">lwd =</span> <span class="fl">0.8</span></span>
+<span id="cb6-23"><a href="#cb6-23" aria-hidden="true" tabindex="-1"></a>    ) <span class="sc">+</span></span>
+<span id="cb6-24"><a href="#cb6-24" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tm_scalebar</span>(<span class="at">position =</span> <span class="fu">c</span>(<span class="st">"right"</span>, <span class="st">"bottom"</span>), <span class="at">text.size =</span> <span class="fl">0.5</span>) <span class="sc">+</span></span>
+<span id="cb6-25"><a href="#cb6-25" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tm_compass</span>(<span class="at">position =</span> <span class="fu">c</span>(<span class="st">"right"</span>, <span class="st">"top"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/unnamed-chunk-13-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
 </section>
 </section>
 <section id="conclusion" class="level1">

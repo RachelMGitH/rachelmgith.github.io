@@ -101,7 +101,6 @@ houston_bbox <- st_bbox(
   c(xmin = -96.5, ymin = 29, xmax = -94.5, ymax = 30.5),
   crs = st_crs(lights_07)
 )
-
 # Crop pre and post raster data to Houston
 lights_07_houston <- st_crop(lights_07, houston_bbox)
 lights_16_houston <- st_crop(lights_16, houston_bbox)

@@ -579,4 +579,6 @@ This figure visualizes a comparison of the minority population percentile rank a
 # References
 Center, E. R. O. a. S. (2013). LANDSAT 8-9 Operational Land Imager / Thermal Infrared Sensor Level-2, Collection 2 [Dataset]. In USGS DOI Tool Production Environment. https://doi.org/10.5066/p9ogbgm6 
 
+Centers for Disease Control and Prevention and Agency for Toxic Substances and Disease Registry, “2024 Environmental Justice Index.” Dataset, 2024. Available: https://www.atsdr.cdc.gov/place-health/php/eji/eji-data-download.html
+
 Palisades and Eaton dissolved fire perimeters (2025). (n.d.). https://egis-lacounty.hub.arcgis.com/maps/ad51845ea5fb4eb483bc2a7c38b2370c/about

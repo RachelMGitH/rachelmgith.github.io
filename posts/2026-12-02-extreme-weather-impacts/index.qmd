@@ -20,7 +20,7 @@ In February 2021, three successive severe winter storms hit Texas, resulting in 
 
 1. estimating the number of homes in the Houston metropolitan area that lost power
 
-2. visualize the distribution of power outages for homes in the Houston metropolitan area 
+2. visualizing the distribution of power outages for homes in the Houston metropolitan area 
  
 
 # Data Sources
